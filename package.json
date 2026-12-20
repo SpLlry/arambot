@@ -1,0 +1,16 @@
+{
+  "name": "arambot-website",
+  "private": true,
+  "version": "0.1.0",
+  "description": "ARAMBot 海斗助手官网（VitePress）",
+  "type": "module",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.44"
+  }
+}
