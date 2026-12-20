@@ -1,0 +1,391 @@
+/* ------------------------------------------------------------------
+ * ARAMBot 官网主题：墨黑底 + 烫金 + 官方青（与客户端配色保持一致）
+ * 覆盖 VitePress 默认 token，深浅两套都指向同一套深色值
+ * ------------------------------------------------------------------ */
+
+:root {
+  --ab-bg: #071217;
+  --ab-bg-deep: #061015;
+  --ab-surface: #0b1a21;
+  --ab-gold: #c89b3c;
+  --ab-gold-bright: #f5e8c8;
+  --ab-teal: #28d4c5;
+  --ab-ivory: #ece6d6;
+  --ab-muted: #93a4aa;
+
+  --vp-c-brand-1: var(--ab-teal);
+  --vp-c-brand-2: #22b8ab;
+  --vp-c-brand-3: #1a978d;
+  --vp-c-brand-soft: rgba(40, 212, 197, 0.14);
+
+  --vp-c-bg: var(--ab-bg);
+  --vp-c-bg-alt: var(--ab-bg-deep);
+  --vp-c-bg-soft: var(--ab-surface);
+  --vp-c-bg-elv: #0f2129;
+
+  --vp-c-text-1: var(--ab-ivory);
+  --vp-c-text-2: var(--ab-muted);
+  --vp-c-text-3: #6f8086;
+
+  --vp-c-divider: rgba(200, 155, 60, 0.22);
+  --vp-c-border: rgba(200, 155, 60, 0.28);
+  --vp-c-gutter: rgba(200, 155, 60, 0.16);
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(
+    120deg,
+    var(--ab-gold-bright) 10%,
+    var(--ab-gold) 45%,
+    var(--ab-teal) 95%
+  );
+  --vp-home-hero-image-background-image: radial-gradient(
+    circle at 50% 50%,
+    rgba(40, 212, 197, 0.32),
+    rgba(200, 155, 60, 0.18) 55%,
+    transparent 72%
+  );
+  --vp-home-hero-image-filter: blur(56px);
+
+  --vp-button-brand-bg: var(--ab-gold);
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #120d05;
+  --vp-button-brand-hover-bg: #dcb254;
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: #120d05;
+
+  --vp-button-alt-bg: transparent;
+  --vp-button-alt-border: rgba(200, 155, 60, 0.55);
+  --vp-button-alt-text: var(--ab-gold-bright);
+  --vp-button-alt-hover-bg: rgba(200, 155, 60, 0.12);
+  --vp-button-alt-hover-border: var(--ab-gold);
+  --vp-button-alt-hover-text: var(--ab-gold-bright);
+
+  --vp-code-color: var(--ab-teal);
+  --vp-code-bg: rgba(40, 212, 197, 0.1);
+}
+
+html.dark {
+  --vp-c-brand-1: var(--ab-teal);
+}
+
+/* 背景氛围：顶部青色光雾 + 右下金色余光 */
+body {
+  background-image:
+    radial-gradient(900px 420px at 50% -10%, rgba(40, 212, 197, 0.12), transparent 70%),
+    radial-gradient(720px 420px at 100% 100%, rgba(200, 155, 60, 0.08), transparent 70%);
+  background-attachment: fixed;
+}
+
+/* ---------------------------- 首页 Hero ---------------------------- */
+
+.VPHero .name {
+  letter-spacing: 1px;
+}
+
+.VPHero .text {
+  color: var(--ab-ivory);
+  letter-spacing: 1px;
+}
+
+.VPHero .tagline {
+  color: var(--ab-muted);
+  line-height: 1.75;
+}
+
+.VPHero .VPImage {
+  filter: drop-shadow(0 12px 32px rgba(40, 212, 197, 0.18));
+}
+
+/* ---------------------------- 特性卡片 ---------------------------- */
+
+.VPFeatures .VPFeature {
+  position: relative;
+  border: 1px solid rgba(200, 155, 60, 0.2);
+  border-radius: 12px;
+  background:
+    linear-gradient(160deg, rgba(15, 33, 41, 0.92), rgba(9, 22, 28, 0.92));
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.VPFeatures .VPFeature:hover {
+  border-color: rgba(200, 155, 60, 0.6);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+
+.VPFeature .icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(40, 212, 197, 0.1);
+  border: 1px solid rgba(40, 212, 197, 0.22);
+  font-size: 22px;
+}
+
+.VPFeature .title {
+  color: var(--ab-gold-bright);
+  font-weight: 600;
+}
+
+.VPFeature .details {
+  color: var(--ab-muted);
+  line-height: 1.7;
+}
+
+/* ------------------------- 首页附加内容区块 ------------------------- */
+
+/**
+ * 首页三块区域（特性网格 / 三步开始 / CTA）统一到同一套宽度：
+ * 最大 1376 + 左右 32，与顶部导航栏内容区完全同边。
+ *
+ * VitePress 自身用 `.VPFeatures[data-v-xxx]{padding:0 64px}` 这类带 scope 的选择器，
+ * 开发模式与构建模式的样式注入顺序不一致，同优先级的覆盖可能失效，
+ * 因此这里用 !important 固定，保证 dev / build 表现一致。
+ */
+/* 正文容器不再自己加内边距，避免与特性网格、自定义区块叠加出三套宽度 */
+.VPHome .vp-doc.container {
+  max-width: 1376px !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.VPHome .VPFeatures {
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+}
+
+.VPHome .VPFeatures .container {
+  max-width: 1376px !important;
+}
+
+@media (min-width: 768px) {
+  .VPHome .VPFeatures {
+    padding-left: 32px !important;
+    padding-right: 32px !important;
+  }
+}
+
+/* 自定义区块自己留出与特性网格一致的水平边距，保证三块区域左右同边 */
+.home-section {
+  margin: 72px 24px 0 !important;
+  padding: 0 !important;
+}
+
+@media (min-width: 768px) {
+  .home-section {
+    margin-left: 32px !important;
+    margin-right: 32px !important;
+  }
+}
+
+.home-section__title {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ab-gold-bright);
+  letter-spacing: 1px;
+}
+
+.home-section__desc {
+  margin: 0 0 28px;
+  color: var(--ab-muted);
+}
+
+.step-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.step-card {
+  position: relative;
+  padding: 22px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(200, 155, 60, 0.2);
+  background: linear-gradient(160deg, rgba(15, 33, 41, 0.9), rgba(9, 22, 28, 0.9));
+}
+
+.step-card__index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 155, 60, 0.55);
+  color: var(--ab-gold);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.step-card__title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ab-ivory);
+}
+
+.step-card__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ab-muted);
+}
+
+.home-cta {
+  margin: 56px 24px 0;
+  padding: 32px 28px;
+  border-radius: 14px;
+  border: 1px solid rgba(40, 212, 197, 0.25);
+  background:
+    radial-gradient(600px 200px at 10% 0%, rgba(40, 212, 197, 0.14), transparent 70%),
+    linear-gradient(135deg, rgba(15, 33, 41, 0.95), rgba(9, 22, 28, 0.95));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.home-cta__text h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  color: var(--ab-gold-bright);
+}
+
+.home-cta__text p {
+  margin: 0;
+  color: var(--ab-muted);
+}
+
+/* ---------------------------- 效果预览截图 ---------------------------- */
+
+/* 三张截图排成一行，超出宽度时左右滚动 */
+.shot-grid {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 10px;
+}
+
+.shot-grid::-webkit-scrollbar {
+  height: 8px;
+}
+
+.shot-grid::-webkit-scrollbar-track {
+  background: rgba(200, 155, 60, 0.08);
+  border-radius: 4px;
+}
+
+.shot-grid::-webkit-scrollbar-thumb {
+  background: rgba(200, 155, 60, 0.45);
+  border-radius: 4px;
+}
+
+.shot-grid::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 155, 60, 0.7);
+}
+
+.shot-card {
+  flex: 0 0 min(520px, 78%);
+  scroll-snap-align: start;
+  margin: 0;
+  border-radius: 12px;
+  border: 1px solid rgba(200, 155, 60, 0.2);
+  background: linear-gradient(160deg, rgba(15, 33, 41, 0.9), rgba(9, 22, 28, 0.9));
+  overflow: hidden;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.shot-card:hover {
+  border-color: rgba(200, 155, 60, 0.55);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+
+.shot-card a {
+  display: block;
+}
+
+.shot-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shot-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 16px 14px;
+  border-top: 1px solid rgba(200, 155, 60, 0.14);
+}
+
+.shot-card strong {
+  color: var(--ab-gold-bright);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.shot-card span {
+  color: var(--ab-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ---------------------------- 正文排版 ---------------------------- */
+
+.vp-doc h2 {
+  margin-top: 40px;
+  border-top: 1px solid rgba(200, 155, 60, 0.18);
+  padding-top: 24px;
+}
+
+.vp-doc blockquote {
+  border-left: 3px solid var(--ab-gold);
+  background: rgba(200, 155, 60, 0.06);
+  color: var(--ab-muted);
+}
+
+.vp-doc table {
+  display: table;
+  width: 100%;
+}
+
+/* ------------------------------ 响应式 ------------------------------ */
+
+@media (min-width: 768px) {
+  .home-cta {
+    margin-left: 32px;
+    margin-right: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .step-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .shot-grid {
+    gap: 12px;
+  }
+
+  .shot-card {
+    flex-basis: 84%;
+  }
+
+  .home-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
