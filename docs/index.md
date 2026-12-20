@@ -40,6 +40,7 @@ features:
 <div class="home-section">
   <h2 class="home-section__title">三步开始</h2>
   <p class="home-section__desc">下载后无需任何配置，启动客户端即可自动接入。</p>
+  
   <div class="step-grid">
     <div class="step-card">
       <span class="step-card__index">1</span>
