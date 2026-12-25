@@ -14,6 +14,8 @@ export default defineConfig({
   head: [
     ["link", { rel: "icon", type: "image/png", href: "/logo.png" }],
     ["meta", { name: "theme-color", content: "#071217" }],
+        ["meta", { name: "google-adsense-account", content: "ca-pub-2319907622458718" }],
+
   ],
   themeConfig: {
     logo: "/logo.png",
