@@ -15,7 +15,14 @@ export default defineConfig({
     ["link", { rel: "icon", type: "image/png", href: "/logo.png" }],
     ["meta", { name: "theme-color", content: "#071217" }],
         ["meta", { name: "google-adsense-account", content: "ca-pub-2319907622458718" }],
-
+    [
+      "script",
+      {
+        async: "",
+        src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2319907622458718",
+        crossorigin: "anonymous",
+      },
+    ],
   ],
   themeConfig: {
     logo: "/logo.png",
